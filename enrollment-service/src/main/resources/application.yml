@@ -1,0 +1,38 @@
+server:
+  port: 8083     #puerto donde correra o se levantara el servicio
+
+spring:
+  application:
+    name: enrollment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5442/enrollmentdb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver    #Credenciales para postgres en Docker
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect      #Creacion de las tablas en la base de datos
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer   #Enviar los objetos en un formato de json
+    consumer:
+      group-id: enrollment-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.add.type.headers: false         # no incluimos el nombre de la clase
+
+# URLs de otros microservicios (usadas por RestTemplate)
+services:
+  user-service:
+    url: http://localhost:8081
+  course-service:
+    url: http://localhost:8082

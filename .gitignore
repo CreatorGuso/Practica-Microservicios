@@ -1,0 +1,36 @@
+# ─── Maven (cada microservicio genera su propia carpeta target) ───
+**/target/
+**/*.jar
+**/*.war
+**/*.class
+
+# ─── Logs ────────────────────────────────────────────────────────
+**/logs/
+**/*.log
+
+
+.idea/
+**/*.iml
+.eclipse/
+**/.classpath
+**/.project
+**/.settings/
+.vscode/
+
+.DS_Store
+Thumbs.db
+
+
+.env
+*.env
+
+
+docker/data/
+```
+
+lms-microservices/
+├── user-service/target/        ← ignorado por **/target/
+├── course-service/target/      ← ignorado por **/target/
+├── enrollment-service/target/  ← ignorado por **/target/
+├── payment-service/target/     ← ignorado por **/target/
+└── notification-service/target/← ignorado por **/target/
